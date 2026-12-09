@@ -559,7 +559,11 @@ namespace Zigurous.Tweening
         /// <param name="target">The target object to play the tweens of.</param>
         public static void Play<T>(T target) where T : class
         {
-            Play(target.GetHashCode());
+            if (target is UnityEngine.Object unityObject) {
+                Play(unityObject.GetInstanceID());
+            } else {
+                Play(target.GetHashCode());
+            }
         }
 
         /// <summary>
@@ -605,7 +609,11 @@ namespace Zigurous.Tweening
         /// <param name="target">The target object to stop the tweens of.</param>
         public static void Stop<T>(T target) where T : class
         {
-            Stop(target.GetHashCode());
+            if (target is UnityEngine.Object unityObject) {
+                Stop(unityObject.GetInstanceID());
+            } else {
+                Stop(target.GetHashCode());
+            }
         }
 
         /// <summary>
@@ -651,7 +659,11 @@ namespace Zigurous.Tweening
         /// <param name="target">The target object to restart the tweens of.</param>
         public static void Restart<T>(T target) where T : class
         {
-            Restart(target.GetHashCode());
+            if (target is UnityEngine.Object unityObject) {
+                Restart(unityObject.GetInstanceID());
+            } else {
+                Restart(target.GetHashCode());
+            }
         }
 
         /// <summary>
@@ -697,7 +709,11 @@ namespace Zigurous.Tweening
         /// <param name="target">The target object to complete the tweens of.</param>
         public static void Complete<T>(T target) where T : class
         {
-            Complete(target.GetHashCode());
+            if (target is UnityEngine.Object unityObject) {
+                Complete(unityObject.GetInstanceID());
+            } else {
+                Complete(target.GetHashCode());
+            }
         }
 
         /// <summary>
@@ -749,7 +765,11 @@ namespace Zigurous.Tweening
         /// <param name="complete">Whether to complete the tweens before being killed.</param>
         public static void KillTweens<T>(this T target, bool complete = false) where T : class
         {
-            Kill(target.GetHashCode(), complete);
+            if (target is UnityEngine.Object unityObject) {
+                Kill(unityObject.GetInstanceID(), complete);
+            } else {
+                Kill(target.GetHashCode(), complete);
+            }
         }
 
         /// <summary>
@@ -760,13 +780,16 @@ namespace Zigurous.Tweening
         /// <param name="complete">Whether to complete the tween before being killed.</param>
         private static void Kill(Tween tween, bool complete)
         {
-            if (complete) {
+            if (complete)
+            {
                 tween.Complete();
-            }
 
-            // Only kill the tween if it is not automatically killed when
-            // completed otherwise it would be killed twice
-            if (!tween.autoKill || !complete) {
+                if (!tween.autoKill) {
+                    tween.Kill();
+                }
+            }
+            else
+            {
                 tween.Kill();
             }
         }
@@ -778,7 +801,11 @@ namespace Zigurous.Tweening
         /// <returns>True if the object is currently being animated, false otherwise.</returns>
         public static bool IsTweening<T>(T target) where T : class
         {
-            return IsTweening(target.GetHashCode());
+            if (target is UnityEngine.Object unityObject) {
+                return IsTweening(unityObject.GetInstanceID());
+            } else {
+                return IsTweening(target.GetHashCode());
+            }
         }
 
         /// <summary>

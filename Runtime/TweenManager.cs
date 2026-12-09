@@ -9,6 +9,7 @@ namespace Zigurous.Tweening
     /// creating, destroying, and recycling tweens.
     /// </summary>
     [AddComponentMenu("")]
+    [DefaultExecutionOrder(-500)]
     internal sealed class TweenManager : MonoBehaviour
     {
         internal static volatile TweenManager instance;
@@ -80,6 +81,11 @@ namespace Zigurous.Tweening
             }
 
             tweens.Clear();
+        }
+
+        private void OnApplicationQuit()
+        {
+            isUnloading = true;
         }
 
         private void Update()
